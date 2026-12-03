@@ -26,7 +26,7 @@ class DashboardService {
     }
 
     final expenses = Expense(
-      id: 'E${budget.expenses.length + 1}',
+      id: '${budget.expenses.length + 1}',
       amount : amount,
       date : date,
       category : category,
