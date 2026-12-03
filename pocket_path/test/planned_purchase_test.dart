@@ -17,7 +17,7 @@ void main() {
 
     plannedPurchaseService.addPlannedPurchase(budget, name: 'Book', amount: 28, plannedDate: start);
 
-    expect(limitService.calculateDailyLimit(budget), 6);
+    expect(limitService.calculateSafeDailyLimit(budget), 6);
   });
 
   test('planned purchase exceed the budget', () {
@@ -61,7 +61,7 @@ void main() {
     savingsService.setSavingGoal(budget, amount: 20, period: SavingsPeroid.weekly);
     plannedPurchaseService.addPlannedPurchase(budget, name: 'Skincare', amount: 50, plannedDate: start);
 
-    expect(limitService.calculateDailyLimit(budget), 0);
+    expect(limitService.calculateSafeDailyLimit(budget), 0);
   });
 
   test('markPaid, record the real expense and keep limit stable', () {
