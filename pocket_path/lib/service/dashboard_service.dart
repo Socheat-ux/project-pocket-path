@@ -5,9 +5,7 @@ import '../model/expense.dart';
 import 'daily_limit_service.dart';
 
 class DashboardService {
-  final DailyLimitService _limitService;
-
-  DashboardService({DailyLimitService? limitService}) : _limitService = limitService ?? DailyLimitService();
+  final DailyLimitService _limitService = DailyLimitService();
 
   Expense addExpense(
     BudgetSetup budget, {
