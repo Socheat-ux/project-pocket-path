@@ -1,17 +1,18 @@
-import 'date_helper.dart';
+
+import 'package:pocket_path/model/budget_setup.dart';
+import 'package:uuid/uuid.dart';
+
+const uuid = Uuid(); 
 
 class Expense {
   final String id;
+  final String title;
   final double amount;
-  final DateTime date;
-  final String category;
-  final String? note;
+  final WeeklyPeriod day;
 
   Expense({
-    required this.id,
+    required this.title,
     required this.amount,
-    required DateTime date,
-    this.category = 'Other',
-    this.note,
-  }) : date = dateOnly(date);
+    required this.day, 
+  }) : id = uuid.v4();
 }

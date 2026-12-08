@@ -1,46 +1,28 @@
-import 'date_helper.dart';
+
+import 'package:pocket_path/model/planned_expense.dart';
+
 import 'expense.dart';
-import 'planned_purchase.dart';
-import 'savings_goal.dart';
+
+enum WeeklyPeriod {
+  monday, tuesday, wednesday, thursday, friday, saturday, sunday;
+
+  static WeeklyPeriod fromDate(DateTime d) => values[d.weekday - 1];
+
+  int get daysLeft => 7 - index;
+
+}
 
 class BudgetSetup {
   final double weeklyAmount;
-  final int numberOfDay;
-  final DateTime startDate;
+  final DateTime weekStart;
 
   final List<Expense> expenses = [];
-  final List<PlannedPurchase> plannedPurchases = [];
-  SavingsGoal? savingsGoal;
+  final List<PlannedExpenses> plannedExpenses = [];
+
 
   BudgetSetup({
     required this.weeklyAmount,
-    required this.numberOfDay,
-    required DateTime startDate,
-  }) : startDate = dateOnly(startDate);
+    required this.weekStart,
+  });
 
-  DateTime get endDate => DateTime.utc(
-      startDate.year, startDate.month, startDate.day + numberOfDay - 1);
-
-  bool isInPeriod(DateTime date) {
-    final d = dateOnly(date);
-    return !d.isBefore(startDate) && !d.isAfter(endDate);
-  }
-
-  double get weeklySaving => savingsGoal?.weeklyAmount ?? 0;
-
-  double get plannedTotal =>
-      plannedPurchases.fold(0.0, (sum, p) => sum + p.amount);
-
-  double get unpaidPlannedTotal => plannedPurchases
-      .where((p) => !p.isPaid)
-      .fold(0.0, (sum, p) => sum + p.amount);
-
-  double get totalSpent => expenses.fold(0.0, (sum, e) => sum + e.amount);
-
-  double spentOn(DateTime date) {
-    final d = dateOnly(date);
-    return expenses
-        .where((e) => e.date == d)
-        .fold(0.0, (sum, e) => sum + e.amount);
-  }
 }
