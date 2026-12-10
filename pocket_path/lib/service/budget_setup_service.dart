@@ -10,8 +10,7 @@ class BudgetSetupService {
     
     final todayIndex = WeeklyPeriod.fromDate(today).index;
 
-    final monday = DateTime(today.year, today.month, today.day)
-      .subtract(Duration(days: todayIndex));
+    final monday = DateTime(today.year, today.month, today.day - todayIndex);
 
     return BudgetSetup(weeklyAmount: amount, weekStart: monday);
   }
@@ -19,7 +18,9 @@ class BudgetSetupService {
   bool isWeekOver (BudgetSetup budget, DateTime today) {
     final date = DateTime(today.year, today.month, today.day);
 
-    final lastDayOfWeek = budget.weekStart.add(const Duration(days: 6)); // Sunday
+   final lastDayOfWeek = DateTime(
+        budget.weekStart.year, budget.weekStart.month, budget.weekStart.day + 6);
+        
     return date.isAfter(lastDayOfWeek);
   }
 

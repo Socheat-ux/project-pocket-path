@@ -1,5 +1,6 @@
 
 import 'package:pocket_path/model/budget_setup.dart';
+import 'package:pocket_path/model/expense.dart';
 import 'package:pocket_path/model/planned_expense.dart';
 
 class PlannedExpenseService {
@@ -42,4 +43,35 @@ class PlannedExpenseService {
     return total;
   }
 
+  //It removes the planned item and creates a real expense
+  Expense completePlanned(
+    BudgetSetup budget, 
+    String plannedId, 
+    DateTime today, {
+      double? actualAmount
+    }) {
+
+    final planned = budget.plannedExpenses.firstWhere((p) => p.id == plannedId);
+    final amount = actualAmount ?? planned.amount;
+
+    if (amount <= 0) {
+      throw Exception("The amount must bigger than 0!");
+    }
+
+    budget.plannedExpenses.remove(planned);
+
+    final expense = Expense(
+      title: planned.title,
+      amount: amount,
+      day: WeeklyPeriod.fromDate(today),
+    );
+
+    budget.expenses.add(expense);
+    return expense;
+  }
+
+  void removePlanned(BudgetSetup budget, String plannedId) {
+    budget.plannedExpenses.removeWhere((p) => p.id == plannedId);
+  }
+  
 }
