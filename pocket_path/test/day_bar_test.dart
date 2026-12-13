@@ -12,7 +12,7 @@ void main() {
   test('adds up spent for one day', (){
     final budgetService = BudgetSetupService();
     final expenseService = ExpenseService();
-    final barService = DayBarService(budgetService);
+    final barService = DayBarService();
 
     final budget = budgetService.createBudget(70, monday);
 
@@ -25,7 +25,7 @@ void main() {
 
   test('chart has one bar for each day of the week', (){
     final budgetService = BudgetSetupService();
-    final barService = DayBarService(budgetService);
+    final barService = DayBarService();
     final budget = budgetService.createBudget(70, monday);
 
     final bars = barService.chartData(budget);
@@ -36,7 +36,7 @@ void main() {
   test('planned expense shows on its own day', (){
     final budgetService = BudgetSetupService();
     final plannedService = PlannedExpenseService();
-    final barService = DayBarService(budgetService);
+    final barService = DayBarService();
 
     final budget = budgetService.createBudget(70, monday);
 
@@ -52,7 +52,7 @@ void main() {
   test('bar is not red when spent equals the daily limit', (){
     final budgetService = BudgetSetupService();
     final expenseService = ExpenseService();
-    final barService = DayBarService(budgetService);
+    final barService = DayBarService();
 
     final budget = budgetService.createBudget(70, monday);
 
@@ -66,7 +66,7 @@ void main() {
   test('bar is red when spent is above the daily limit', (){
     final budgetService = BudgetSetupService();
     final expenseService = ExpenseService();
-    final barService = DayBarService(budgetService);
+    final barService = DayBarService();
 
     final budget = budgetService.createBudget(70, monday);
 

@@ -1,10 +1,8 @@
 
 import 'package:pocket_path/model/budget_setup.dart';
 import 'package:pocket_path/model/day_bar.dart';
-import 'package:pocket_path/service/budget_setup_service.dart';
 
 class DayBarService {
-  new(BudgetSetupService budgetService);
 
   double totalSpent(BudgetSetup budget, WeeklyPeriod day) {
     double total = 0;
