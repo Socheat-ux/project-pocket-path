@@ -20,7 +20,7 @@ class ExpenseService {
     final expense = Expense(
       amount: amount,
       title: title,
-      day: WeeklyPeriod.fromDate(today), 
+      date: today, 
     );
 
     budget.expenses.add(expense);

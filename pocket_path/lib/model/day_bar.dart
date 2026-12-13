@@ -5,14 +5,16 @@ class DayBar {
   final WeeklyPeriod day;
   final double spent;
   final double planned;
-  final bool isOver;
+   final double dailyLimit;
 
   DayBar({
     required this.day,
     required this.spent,
     required this.planned,
-    this.isOver = false
+    required this.dailyLimit
   });
 
   double get total => spent + planned;
+
+  bool get isOver => total > dailyLimit;
 }

@@ -5,61 +5,68 @@ import 'package:pocket_path/model/planned_expense.dart';
 import 'package:pocket_path/service/budget_setup_service.dart';
 
 List<Expense> buildExpenses() {
+  final now = DateTime.now();
+
+  final monday = DateTime(now.year, now.month, now.day)
+      .subtract(Duration(days: now.weekday - 1));
+  
+  DateTime dayOfWeek(int offset) => monday.add(Duration(days: offset));
+
   return [
     Expense(
       title: 'Lunch', 
       amount: 4, 
-      day: WeeklyPeriod.monday
+      date: dayOfWeek(0)
     ),
     Expense(
       title: 'Lunch', 
       amount: 4.5, 
-      day: WeeklyPeriod.tuesday
+      date: dayOfWeek(2)
     ),
     Expense(
       title: 'Grab ride', 
       amount: 3, 
-      day: WeeklyPeriod.tuesday
+      date: dayOfWeek(1)
     ),
     Expense(
       title: 'Bubble tea', 
       amount: 3.5, 
-      day: WeeklyPeriod.tuesday
+      date: dayOfWeek(1)
     ),
     Expense(
       title: 'Noodles', 
       amount: 3.5, 
-      day: WeeklyPeriod.wednesday
+     date: dayOfWeek(2)
     ),
     Expense(
       title: 'Lunch', 
       amount: 5, 
-      day: WeeklyPeriod.thursday
+      date: dayOfWeek(3)
     ),
     Expense(
       title: 'Snacks', 
       amount: 2, 
-      day: WeeklyPeriod.thursday
+      date: dayOfWeek(3)
     ),
     Expense(
       title: 'Dinner', 
       amount: 8, 
-      day: WeeklyPeriod.friday
+      date: dayOfWeek(3)
     ),
     Expense(
       title: 'Movie', 
       amount: 5, 
-      day: WeeklyPeriod.friday
+      date: dayOfWeek(4)
     ),
     Expense(
       title: 'Groceries', 
       amount: 6, 
-      day: WeeklyPeriod.saturday
+      date: dayOfWeek(5)
     ),
     Expense(
       title: 'Coffee', 
       amount: 2, 
-      day: WeeklyPeriod.sunday
+      date: dayOfWeek(6)
     ),
   ];
 }

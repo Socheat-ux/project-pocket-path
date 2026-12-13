@@ -1,10 +1,9 @@
-import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:pocket_path/model/budget_setup.dart';
 import 'package:pocket_path/model/day_bar.dart';
 import 'package:pocket_path/service/budget_setup_service.dart';
 import 'package:pocket_path/service/day_bar_service.dart';
-import 'package:pocket_path/ui/screens/budget/budget_setup_dialog.dart';
+import 'package:pocket_path/ui/widgets/budget_setup_dialog.dart';
 import 'package:pocket_path/ui/screens/home/daily_spending_card.dart';
 import 'package:pocket_path/ui/widgets/app_bottom_navigation.dart';
 import 'package:pocket_path/ui/widgets/app_top_bar.dart';
@@ -32,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
             setState(() {
               budget = budgetService.createBudget(amount, DateTime.now());
             });
-          },
+          }, initialBudget: null,
         ); 
       }
     );
@@ -46,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (budget == null) {
       for (final day in WeeklyPeriod.values) {
-        dayBar.add(DayBar(day: day, spent: 0, planned: 0));
+        dayBar.add(DayBar(day: day, spent: 0, planned: 0, dailyLimit: 0));
       }
     }
     else {

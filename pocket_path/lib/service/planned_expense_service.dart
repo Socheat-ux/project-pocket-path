@@ -44,26 +44,29 @@ class PlannedExpenseService {
   }
 
   //It removes the planned item and creates a real expense
-  Expense completePlanned(
+  Expense? completePlanned(
     BudgetSetup budget, 
     String plannedId, 
     DateTime today, {
       double? actualAmount
     }) {
 
-    final planned = budget.plannedExpenses.firstWhere((p) => p.id == plannedId);
+    final i = budget.plannedExpenses.indexWhere((p) => p.id == plannedId);
+    if (i == -1) return null;
+
+    final planned = budget.plannedExpenses[i];
     final amount = actualAmount ?? planned.amount;
 
-    if (amount <= 0) {
+    if (amount.isNaN || amount.isInfinite || amount <= 0) {
       throw Exception("The amount must bigger than 0!");
     }
 
-    budget.plannedExpenses.remove(planned);
+    budget.plannedExpenses.removeAt(i);
 
     final expense = Expense(
       title: planned.title,
       amount: amount,
-      day: WeeklyPeriod.fromDate(today),
+      date: today,
     );
 
     budget.expenses.add(expense);

@@ -11,12 +11,17 @@ class DayBarChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    double maxValue = dailyLimit * 1.2;
+    final safeLimit =
+        (dailyLimit.isNaN || dailyLimit.isInfinite || dailyLimit < 0)
+            ? 0.0
+            : dailyLimit;
+
+    double maxValue = safeLimit * 1.2;
     
     for (final bar in bars) {
       if (bar.total > maxValue) maxValue = bar.total;
     }
-    if (maxValue == 0) maxValue = 1;
+    if (maxValue <= 0) maxValue = 1;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,

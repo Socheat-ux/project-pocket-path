@@ -31,10 +31,15 @@ class DayBarService {
     for (final day in WeeklyPeriod.values) {
       final spent = totalSpent(budget, day);
       final planned = totalPlanned(budget, day);
-      final isOver = spent > limit; // true = red bar
 
-      bars.add(DayBar(day: day, spent: spent, planned: planned, isOver: isOver));
+      bars.add(DayBar(day: day, spent: spent, planned: planned, dailyLimit: limit));
     }
     return bars;
   }
+
+  bool isDayOver(BudgetSetup budget, WeeklyPeriod day) {
+    final limit = budget.weeklyAmount / 7;
+    return totalSpent(budget, day) + totalPlanned(budget, day) > limit;
+  }
+  
 }

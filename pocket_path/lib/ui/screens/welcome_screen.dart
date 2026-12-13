@@ -1,5 +1,6 @@
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:pocket_path/ui/widgets/app_button.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key, required this.onStart});
@@ -9,13 +10,14 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.green.shade400,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 28),
           child: Column(
             children: [
               const Spacer(flex: 2),
-              Image.asset('assets/pocket_path_logo.png', width: 140),
+              Image.asset('assets/pocket_path_logo.png', height: 96),
               const SizedBox(height: 28),
               const Text(
                 'Welcome To Pocket Path!',
@@ -32,12 +34,18 @@ class WelcomeScreen extends StatelessWidget {
 
               const Spacer(flex: 3),
 
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: ElevatedButton(
-                  onPressed: onStart,
-                  child: const Text('Get Started', style: TextStyle(color: Colors.white),),
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 32),
+                  child: Center(
+                    child: AppButton(
+                      label: 'Get Started',
+                      onPressed: onStart,
+                      width: 220,
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.green.shade800,
+                    ),
+                  ),
                 ),
               )
             ],

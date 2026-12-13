@@ -8,11 +8,13 @@ class Expense {
   final String id;
   final String title;
   final double amount;
-  final WeeklyPeriod day;
+  final DateTime date;
 
   Expense({
     required this.title,
     required this.amount,
-    required this.day, 
+    required this.date, 
   }) : id = uuid.v4();
+
+  WeeklyPeriod get day => WeeklyPeriod.fromDate(date);
 }

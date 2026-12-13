@@ -10,9 +10,15 @@ class DayBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double maxHeight = 100;
-    final plannedHeight = maxHeight * bar.planned / maxValue;
-    final spendHeight = maxHeight * bar.spent / maxValue;
+    const double maxHeight = 100;
+
+    double heightOf(double value) {
+      if (maxValue <= 0 || value.isNaN || value.isInfinite) return 0;
+      return (maxHeight * value / maxValue).clamp(0.0, maxHeight);
+    }
+
+    final plannedHeight = heightOf(bar.planned);
+    final spendHeight = heightOf(bar.spent);
 
     return Column(
       children: [
@@ -25,7 +31,11 @@ class DayBarItem extends StatelessWidget {
                 bar.total == 0 ? '' : '\$${bar.total.toStringAsFixed(0)}',
                 style: const TextStyle(fontSize: 10),
               ),
-              Container(width: 18, height: plannedHeight, color: Colors.blue), 
+              Container(
+                width: 18, 
+                height: plannedHeight, 
+                color: bar.isOver ? Colors.red.shade300 : Colors.blue
+              ), 
 
               Container(
                 width: 18,
@@ -37,7 +47,7 @@ class DayBarItem extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 18),
-        Text(bar.day.name[0].toUpperCase())
+        Text(bar.day.shortLabel)
       ],
     );
   }

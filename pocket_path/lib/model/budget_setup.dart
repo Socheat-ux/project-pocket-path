@@ -10,11 +10,18 @@ enum WeeklyPeriod {
 
   int get daysLeft => 7 - index;
 
+  String get shortLabel =>
+    const ['Mon', 'Tue', 'Wed', 'Thur', 'Fri', 'Sat', 'Sun'][index];
+}
+
+DateTime mondayOf(DateTime d) {
+  final day = DateTime(d.year, d.month, d.day);
+  return day.subtract(Duration(days: day.weekday - 1));
 }
 
 class BudgetSetup {
-  final double weeklyAmount;
-  final DateTime weekStart;
+  double weeklyAmount;
+  DateTime weekStart;
 
   final List<Expense> expenses = [];
   final List<PlannedExpenses> plannedExpenses = [];
@@ -22,7 +29,28 @@ class BudgetSetup {
 
   BudgetSetup({
     required this.weeklyAmount,
-    required this.weekStart,
-  });
+    required DateTime weekStart
+  }) : weekStart = mondayOf(weekStart);
 
+
+  bool isExpire(DateTime today) => mondayOf(today) != weekStart;
+
+  double spentOn(WeeklyPeriod day) {
+    double total = 0;
+    for (final e in expenses) {
+      total += e.amount;
+    }
+
+    return total;
+  }
+
+  double plannedOn(WeeklyPeriod day) {
+    double total = 0;
+    for (final p in plannedExpenses) {
+      total += p.amount;
+    }
+    return total;
+  }
+
+  double totalOn(WeeklyPeriod day) => spentOn(day) + plannedOn(day);
 }
