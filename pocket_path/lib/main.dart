@@ -13,9 +13,8 @@ class PocketPathApp extends StatelessWidget {
     home: Builder(
       builder: (context) => WelcomeScreen(
         onStart: () {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (_) => const HomeScreen()),
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const HomeScreen()),
           );
         },
       ),

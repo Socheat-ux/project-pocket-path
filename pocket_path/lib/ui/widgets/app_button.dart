@@ -16,6 +16,7 @@ class AppButton extends StatelessWidget {
     this.foregroundColor,
   });
 
+  @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: width ?? double.infinity,

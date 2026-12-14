@@ -1,11 +1,16 @@
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppBottomNavigation extends StatelessWidget {
   final int currentIndex;
   final Function(int) onTap;
 
-  const AppBottomNavigation({super.key, required this.currentIndex, required this.onTap});
+  const AppBottomNavigation({
+    super.key, 
+    required this.currentIndex, 
+    required this.onTap,
+  
+  });
 
   @override
   Widget build(BuildContext context) {

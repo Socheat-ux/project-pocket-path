@@ -6,7 +6,6 @@ import 'package:pocket_path/service/day_bar_service.dart';
 import 'package:pocket_path/ui/widgets/budget_setup_dialog.dart';
 import 'package:pocket_path/ui/screens/home/daily_spending_card.dart';
 import 'package:pocket_path/ui/widgets/app_bottom_navigation.dart';
-import 'package:pocket_path/ui/widgets/app_top_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -27,11 +26,12 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context, 
       builder: (context) {
         return BudgetSetupDialog(
+          initialBudget: budget?.weeklyAmount,
           onSave: (amount) { 
             setState(() {
               budget = budgetService.createBudget(amount, DateTime.now());
             });
-          }, initialBudget: null,
+          },
         ); 
       }
     );
@@ -54,7 +54,20 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return Scaffold(
-      appBar: const AppTopBar(title: 'Home'),
+      appBar: AppBar(
+      leading: Padding(
+        padding: const EdgeInsets.only(left: 12),
+          child: ElevatedButton(
+            onPressed: () => Navigator.pop(context),
+              style: ElevatedButton.styleFrom(
+                padding: EdgeInsets.zero,
+                shape: const CircleBorder(),
+              ),
+              child: const Icon(Icons.arrow_back),
+            ),
+          ),
+        title: const Text('Home'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -69,6 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
+          const SizedBox(height: 16),
           Card(
             child: ListTile(
               title: Text('Add Plan Expense'),

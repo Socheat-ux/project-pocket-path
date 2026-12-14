@@ -6,10 +6,12 @@ class ChartLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         LegendItem(color: Colors.green, label: 'Within Limit'),
+        SizedBox(width: 20),
         LegendItem(color: Colors.red, label: 'Exceed Limit'),
+        SizedBox(width: 20),
         LegendItem(color: Colors.blue, label: 'Planned')
       ],
     );

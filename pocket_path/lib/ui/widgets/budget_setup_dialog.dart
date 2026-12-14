@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pocket_path/utils/validators.dart';
 
 class BudgetSetupDialog extends StatefulWidget {
   final void Function(double amount) onSave;
@@ -23,7 +22,9 @@ class _BudgetSetupDialogState extends State<BudgetSetupDialog> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController();
+    _controller = TextEditingController(
+      text: widget.initialBudget?.toString() ?? '',
+    );
   }
   
   @override
@@ -34,7 +35,21 @@ class _BudgetSetupDialogState extends State<BudgetSetupDialog> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
-      Navigator.pop(context, parseAmount(_controller.text));
+    widget.onSave(parseAmount(_controller.text)!);
+    Navigator.pop(context);
+  }
+
+  double? parseAmount(String input) {
+    final value = double.tryParse(input.trim());
+    if (value == null || value <= 0) return null;
+    return value;
+  }
+
+  String? _validate(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return 'Please enter your budget';
+    if (parseAmount(text) == null) return 'Enter a number';
+    return null; 
   }
 
   @override
@@ -45,9 +60,9 @@ class _BudgetSetupDialogState extends State<BudgetSetupDialog> {
         key: _formKey,
         child: TextFormField(
           controller: _controller,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           keyboardType: TextInputType.numberWithOptions(decimal: true),
-          validator: (v) =>
-              parseAmount(v ?? '') == null ? 'Enter a valid amount' : null,
+          validator: _validate    
         )
       ),
       actions: [
