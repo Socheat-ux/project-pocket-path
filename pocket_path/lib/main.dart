@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pocket_path/ui/screens/home_screen.dart';
+import 'package:pocket_path/ui/screens/home_tab.dart';
 import 'package:pocket_path/ui/screens/welcome_screen.dart';
 
 void main() => runApp(const PocketPathApp());
@@ -14,7 +14,7 @@ class PocketPathApp extends StatelessWidget {
       builder: (context) => WelcomeScreen(
         onStart: () {
           Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => const HomeScreen()),
+            MaterialPageRoute(builder: (context) => const HomeTab()),
           );
         },
       ),

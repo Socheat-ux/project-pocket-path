@@ -3,12 +3,22 @@ import 'package:pocket_path/model/budget_setup.dart';
 import 'package:pocket_path/model/day_bar.dart';
 import 'package:pocket_path/service/budget_setup_service.dart';
 import 'package:pocket_path/service/day_bar_service.dart';
+import 'package:pocket_path/service/planned_expense_service.dart';
 import 'package:pocket_path/ui/widgets/budget_setup_dialog.dart';
 import 'package:pocket_path/ui/screens/home/daily_spending_card.dart';
-import 'package:pocket_path/ui/widgets/app_bottom_navigation.dart';
+import 'package:pocket_path/ui/widgets/plan_expense_dialog.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key, 
+    required this.budget, 
+    required this.onBudgetChanged, 
+    required this.onChanged
+  });
+
+  final BudgetSetup? budget;
+  final ValueChanged<BudgetSetup> onBudgetChanged;
+  final VoidCallback onChanged;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -18,28 +28,50 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final budgetService = BudgetSetupService();
   final dayBarService = DayBarService();
+  final _planService = PlannedExpenseService();
 
-  BudgetSetup? budget; 
+  int index = 0;
 
   void showBudgetDialog () {
     showDialog(
       context: context, 
       builder: (context) {
         return BudgetSetupDialog(
-          initialBudget: budget?.weeklyAmount,
+          initialBudget: widget.budget?.weeklyAmount,
           onSave: (amount) { 
-            setState(() {
-              budget = budgetService.createBudget(amount, DateTime.now());
-            });
+            widget.onBudgetChanged(
+              budgetService.createBudget(amount, DateTime.now()),
+            );
           },
         ); 
       }
     );
   }
 
+  void showPlanExpenseDialog() {
+    final budget = widget.budget;
+    if (budget == null) return;
+
+    showDialog(
+      context: context,
+      builder: (_) => PlanExpenseDialog(
+        onSave: (title, amount, day) {
+          _planService.addPlanned(
+            budget,
+            title: title,
+            amount: amount,
+            day: day,
+            today: DateTime.now(),
+          );
+          widget.onChanged();
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final budget = widget.budget;
     List<DayBar> dayBar = [];
     double limit = 0;
 
@@ -49,23 +81,13 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     }
     else {
-      dayBar = dayBarService.chartData(budget!);
-      limit = budgetService.dailyLimit(budget!);
+      dayBar = dayBarService.chartData(budget);
+      limit = budgetService.dailyLimit(budget);
     }
 
     return Scaffold(
       appBar: AppBar(
-      leading: Padding(
-        padding: const EdgeInsets.only(left: 12),
-          child: ElevatedButton(
-            onPressed: () => Navigator.pop(context),
-              style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.zero,
-                shape: const CircleBorder(),
-              ),
-              child: const Icon(Icons.arrow_back),
-            ),
-          ),
+        automaticallyImplyLeading: false,
         title: const Text('Home'),
       ),
       body: ListView(
@@ -77,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Card(
             child: ListTile(
               title: Text(budget == null ? 'Add this week budget' : 'This week budget'),
-              trailing: budget == null ? const Icon(Icons.add) : Text('\$${budget!.weeklyAmount.toStringAsFixed(0)}'),
+              trailing: budget == null ? const Icon(Icons.add) : Text('\$${budget.weeklyAmount.toStringAsFixed(0)}',style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               onTap: budget == null ? showBudgetDialog : null,
             ),
           ),
@@ -90,16 +112,10 @@ class _HomeScreenState extends State<HomeScreen> {
               enabled: budget != null,
               onTap: budget == null 
                 ? null 
-                : () {
-                 // add plan expense screen
-                }
+                : showPlanExpenseDialog
             ),
           )
         ],
-      ),
-      bottomNavigationBar: AppBottomNavigation(
-        currentIndex: 0,
-        onTap: (index) {},
       ),
     );
   }

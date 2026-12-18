@@ -22,7 +22,7 @@ class DailySpendingCard extends StatelessWidget {
               children: [
                 const Text('Daily Spending', style: TextStyle(fontWeight: FontWeight.bold)),
 
-                Text('Limit \$${dailyLimit.toStringAsFixed(0)} /day')
+                Text('Limit \$${dailyLimit.toStringAsFixed(2)} /day', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),)
               ],
             ),
             const SizedBox(height: 20),

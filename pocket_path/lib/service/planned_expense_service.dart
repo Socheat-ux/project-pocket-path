@@ -55,6 +55,11 @@ class PlannedExpenseService {
     if (i == -1) return null;
 
     final planned = budget.plannedExpenses[i];
+
+    if (planned.day.index > WeeklyPeriod.fromDate(today).index) {
+      throw Exception('You can only mark this as bought on or after its planned day.');
+    }
+    
     final amount = actualAmount ?? planned.amount;
 
     if (amount.isNaN || amount.isInfinite || amount <= 0) {
@@ -62,7 +67,7 @@ class PlannedExpenseService {
     }
 
     budget.plannedExpenses.removeAt(i);
-
+    
     final expense = Expense(
       title: planned.title,
       amount: amount,
