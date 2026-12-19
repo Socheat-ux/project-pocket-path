@@ -38,7 +38,7 @@ class BudgetSetup {
   double spentOn(WeeklyPeriod day) {
     double total = 0;
     for (final e in expenses) {
-      total += e.amount;
+      if (e.day == day) total += e.amount;
     }
 
     return total;
@@ -47,7 +47,7 @@ class BudgetSetup {
   double plannedOn(WeeklyPeriod day) {
     double total = 0;
     for (final p in plannedExpenses) {
-      total += p.amount;
+      if (p.day == day) total += p.amount;
     }
     return total;
   }
