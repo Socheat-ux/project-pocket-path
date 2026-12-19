@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pocket_path/model/budget_setup.dart';
 import 'package:pocket_path/ui/screens/home_screen.dart';
+import 'package:pocket_path/ui/screens/expense/expense_tab.dart';
 import 'package:pocket_path/ui/screens/plan/plan_expense_screen.dart';
 import 'package:pocket_path/ui/widgets/app_bottom_navigation.dart';
 
@@ -24,6 +25,10 @@ class _HomeTabState extends State<HomeTab> {
         budget: _budget, 
         onBudgetChanged: _setBudget, 
         onChanged: () => setState(() {})
+      ),
+      ExpenseTab(
+        budget: _budget,
+        onChanged: () => setState(() {}),
       ),
       const Center(child: Text('Expense screen later')),
       PlanExpenseScreen(
