@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pocket_path/model/budget_setup.dart';
 import 'package:pocket_path/service/planned_expense_service.dart';
+import 'package:pocket_path/ui/widgets/app_top_bar.dart';
 import 'package:pocket_path/ui/widgets/plan_expense_dialog.dart';
 
 class PlanExpenseScreen extends StatefulWidget {
@@ -35,23 +36,19 @@ class _PlanExpenseScreenState extends State<PlanExpenseScreen> {
   }
 
 
-  
   @override
   Widget build(BuildContext context) {
     final budget = widget.budgetSetup;
 
     if (budget == null) {
-      return const Scaffold(body: Center(child: Text("Add you budget first!")));
+      return const Scaffold(body: Center(child: Text("Add your budget first!")));
     }
 
     final items = budget.plannedExpenses;
     
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text('Plan'),
-      ),
+      appBar: const AppTopBar(title: 'Plan', showBackButton: true,),
       body: items.isEmpty
         ? const Center(child: Text('No planned expenses yet')) 
         : Column(
@@ -86,7 +83,7 @@ class _PlanExpenseScreenState extends State<PlanExpenseScreen> {
                         children: [
                           Text('\$${p.amount.toStringAsFixed(2)}'),
                           IconButton(
-                            tooltip: 'Mark as bought',
+                            tooltip: 'Mark as paid',
                             icon: const Icon(Icons.check_circle_outline),
                             onPressed: canComplete
                               ? () {

@@ -5,6 +5,7 @@ import 'package:pocket_path/service/day_bar_service.dart';
 import 'package:pocket_path/service/expense_service.dart';
 import 'package:pocket_path/ui/screens/expense/add_expense_screen.dart';
 import 'package:pocket_path/ui/screens/expense/expense_tile.dart';
+import 'package:pocket_path/ui/widgets/app_top_bar.dart';
 import 'package:pocket_path/ui/widgets/over_limit_dialog.dart';
 
 class ExpenseTab extends StatelessWidget {
@@ -97,10 +98,7 @@ class ExpenseTab extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text('Expense'),
-      ),
+      appBar: const AppTopBar(title: 'Expense'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

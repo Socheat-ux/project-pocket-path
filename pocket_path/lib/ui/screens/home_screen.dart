@@ -4,6 +4,7 @@ import 'package:pocket_path/model/day_bar.dart';
 import 'package:pocket_path/service/budget_setup_service.dart';
 import 'package:pocket_path/service/day_bar_service.dart';
 import 'package:pocket_path/service/planned_expense_service.dart';
+import 'package:pocket_path/ui/widgets/app_top_bar.dart';
 import 'package:pocket_path/ui/widgets/budget_setup_dialog.dart';
 import 'package:pocket_path/ui/screens/home/daily_spending_card.dart';
 import 'package:pocket_path/ui/widgets/plan_expense_dialog.dart';
@@ -86,10 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text('Home'),
-      ),
+      appBar: const AppTopBar(title: 'Home'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

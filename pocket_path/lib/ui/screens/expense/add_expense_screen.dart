@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pocket_path/ui/widgets/app_button.dart';
+import 'package:pocket_path/ui/widgets/app_top_bar.dart';
 import 'package:pocket_path/ui/widgets/expense_form_field.dart';
 
 class AddExpenseScreen extends StatefulWidget {
@@ -12,6 +13,7 @@ class AddExpenseScreen extends StatefulWidget {
 }
 
 class _AddExpenseScreenState extends State<AddExpenseScreen> {
+  final _formKey = GlobalKey<FormState>();
   final titleController = TextEditingController();
   final amountController = TextEditingController();
 
@@ -23,42 +25,32 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   }
 
   void save() {
-    final title = titleController.text.trim();
-    final amount = double.tryParse(amountController.text.trim());
+    if (!_formKey.currentState!.validate()) return;
 
-    if (title.isEmpty || amount == null || amount <= 0) {
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          content: const Text('Title/Amount cannot be empty!'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
-      return;
-    }
+    final title = titleController.text.trim();
+    final amount = double.parse(amountController.text.trim());
 
     Navigator.pop(context);
     widget.onSave(title, amount);
   }
+
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Expense')),
+      appBar: const AppTopBar(title: 'Add Expense'),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            ExpenseFormField(
-              titleController: titleController,
-              amountController: amountController,
+            Form(
+              key: _formKey,
+              child: ExpenseFormField(
+                titleController: titleController,
+                amountController: amountController,
+              ),
             ),
             const Spacer(),
             AppButton(

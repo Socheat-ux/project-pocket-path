@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pocket_path/model/budget_setup.dart';
+import 'package:pocket_path/ui/widgets/app_text_field.dart';
 
 class PlanExpenseDialog extends StatefulWidget {
   final void Function(String title, double amount, WeeklyPeriod day) onSave;
@@ -79,18 +80,18 @@ class _PlanExpenseDialogState extends State<PlanExpenseDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextFormField(
+            AppTextField(
+              label: 'Title',
               controller: titleController,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              decoration: const InputDecoration(labelText: 'title'),
-              validator: _validate
+              validator: _validate,
             ),
             const SizedBox(height: 12),
 
-            TextFormField(
+            AppTextField(
+              label: 'Amount',
               controller: amountController,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              decoration: const InputDecoration(labelText: 'amount', prefixText: '\$ '),
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              prefixText: '\$ ',
               validator: (v) => parseAmount(v ?? '') == null
                   ? 'Enter a number greater than 0'
                   : null,

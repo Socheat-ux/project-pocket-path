@@ -15,6 +15,7 @@ class AppBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
+      backgroundColor: Colors.green[200],
       currentIndex: currentIndex,
       onTap: onTap,
       items: const[

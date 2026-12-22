@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pocket_path/data/seed_data.dart';
 import 'package:pocket_path/model/budget_setup.dart';
 import 'package:pocket_path/ui/screens/home_screen.dart';
 import 'package:pocket_path/ui/screens/expense/expense_tab.dart';
@@ -14,6 +15,8 @@ class HomeTab extends StatefulWidget {
 
 class _HomeTabState extends State<HomeTab> {
   int _index = 0;
+  // BudgetSetup? _budget = buildBudget(); //To demo the mock data
+
   BudgetSetup? _budget;
 
   void _setBudget(BudgetSetup b) => setState(() => _budget = b);
@@ -30,7 +33,6 @@ class _HomeTabState extends State<HomeTab> {
         budget: _budget,
         onChanged: () => setState(() {}),
       ),
-      const Center(child: Text('Expense screen later')),
       PlanExpenseScreen(
         budgetSetup: _budget, 
         onChanged: () => setState(() {})
