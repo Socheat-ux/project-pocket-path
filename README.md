@@ -6,7 +6,7 @@ Plan smarter. Spend better.
 
 PocketPath is an offline personal budgeting mobile application designed to help students and individuals manage their money more effectively.
 
-The application allows users to set weekly budgets, record income and expenses, plan upcoming purchases, and track savings goals. It also calculates recommended daily spending limits and alerts users when their daily expenses exceed their budget.
+The application allows users to set weekly budgets, record expenses and plan upcoming expenses. It also calculates recommended daily spending limits and alerts users when their daily expenses exceed their budget.
 
 PocketPath helps users understand their spending habits, control unnecessary expenses, and make better financial decisions.
 
@@ -14,15 +14,13 @@ PocketPath helps users understand their spending habits, control unnecessary exp
 
 - Help users manage their weekly budgets.
 
-- Track income and daily expenses.
+- Track daily expenses.
 
 - Calculate recommended daily spending limits.
 
 - Notify users when they exceed their daily spending limit.
 
-- Help users plan upcoming purchases before spending money.
-
-- Encourage saving through savings targets.
+- Help users plan upcoming expenses before spending money.
 
 - Allow users to review their previous spending activities.
 
@@ -30,32 +28,61 @@ PocketPath helps users understand their spending habits, control unnecessary exp
 
 | Feature | Description |
 |---|---|
-| Budget and Allowance Management| Set weekly or monthly budgets and manage available balances. |
-| Daily Spending Entry | Record individual expenses or enter a combined daily spending total.|
-| Automatic Daily Spending Limit|Calculate a recommended daily spending amount based on the remaining budget. |
-| Immediate Overspending Alert | Display a warning when daily spending exceeds the spending limit. |
-| Savings Planner | Set savings targets and track actual savings progress.|
-| Planned Expenses | Plan upcoming purchases and reserve money for them.|
-| Spending History | Review previous spending and monthly purchase totals.|
-| Financial Dashboard | View remaining budget, daily spending, savings progress, and recent transactions. |
+| Budget and Allowance Management| Set weekly budgets. |
+| Daily Spending Entry | Record expenses |
+| Automatic Daily Spending Limit| Calculate a recommended daily spending amount. |
+| Overspending Alert | Display a warning when daily spending exceeds the spending limit. |
+| Planned Expenses | Plan upcoming expenses.|
+| Expenses | Review previous spending.|
 
 
 ## Application Architecture
 
 The project follows a layered structure:
 
-- **Model**: Represents the application's business entities, such as Budget, Transaction, SavingsGoal, and PlannedPurchase.
-- **Service**: Handles business logic, calculations, and validation.
+- **Model**: The app's data, such as `BudgetSetup`, `Expense`, `PlannedExpenses` and `DayBar`.
+- **Service**: Business logic, calculations and validation.
+- **UI**: Screens and reusable widgets.
 - **Test**: Tests business operations and verifies expected results.
 
 
 ## Project Structure
 ```
 pocket_path/
-lib/
-├── model/
-├── service/
-└── main.dart
-
-test/
+├── assets/
+├── lib/
+│   ├── data/       # sample data for the demo
+│   ├── model/
+│   ├── service/
+│   ├── ui/
+│   │   ├── screens/
+│   │   └── widgets/
+│   └── main.dart
+└── test/
 ```
+
+## Getting Started
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Running Tests
+
+```bash
+flutter test
+```
+
+
+## Limitations
+
+- Data is not saved after the app closes.
+- A new week does not reset the budget yet.
+
+
+## G2 Team 07 
+
+- Hai Socheat 
+- Bun Sarim   
+
