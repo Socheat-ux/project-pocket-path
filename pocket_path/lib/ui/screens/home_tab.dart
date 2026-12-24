@@ -15,9 +15,9 @@ class HomeTab extends StatefulWidget {
 
 class _HomeTabState extends State<HomeTab> {
   int _index = 0;
-  // BudgetSetup? _budget = buildBudget(); //To demo the mock data
+  BudgetSetup? _budget = buildBudget(); //To demo the mock data
 
-  BudgetSetup? _budget;
+  // BudgetSetup? _budget;
 
   void _setBudget(BudgetSetup b) => setState(() => _budget = b);
 

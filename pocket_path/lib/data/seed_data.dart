@@ -32,7 +32,7 @@ List<PlannedExpenses> buildPlanExpenses() {
     PlannedExpenses(
       title: 'Group dinner', 
       amount: 8, 
-      day: WeeklyPeriod.friday
+      day: WeeklyPeriod.fromDate(DateTime.now()),
     ),
     
   ];
