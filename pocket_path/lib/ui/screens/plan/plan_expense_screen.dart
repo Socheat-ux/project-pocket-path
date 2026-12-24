@@ -48,7 +48,7 @@ class _PlanExpenseScreenState extends State<PlanExpenseScreen> {
     
 
     return Scaffold(
-      appBar: const AppTopBar(title: 'Plan', showBackButton: true,),
+      appBar: const AppTopBar(title: 'Plan'),
       body: items.isEmpty
         ? const Center(child: Text('No planned expenses yet')) 
         : Column(
