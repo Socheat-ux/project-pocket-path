@@ -8,7 +8,6 @@ enum WeeklyPeriod {
 
   static WeeklyPeriod fromDate(DateTime d) => values[d.weekday - 1];
 
-  int get daysLeft => 7 - index;
 
   String get shortLabel =>
     const ['Mon', 'Tue', 'Wed', 'Thur', 'Fri', 'Sat', 'Sun'][index];

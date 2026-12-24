@@ -28,13 +28,13 @@ class DayBarItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                bar.total == 0 ? '' : '\$${bar.total.toStringAsFixed(0)}',
+                bar.total == 0 ? '' : '\$${bar.total.toStringAsFixed(2)}',
                 style: const TextStyle(fontSize: 10),
               ),
               Container(
                 width: 18, 
                 height: plannedHeight, 
-                color: bar.isOver ? Colors.red.shade300 : Colors.blue
+                color: bar.isOver ? Colors.red : Colors.blue
               ), 
 
               Container(
