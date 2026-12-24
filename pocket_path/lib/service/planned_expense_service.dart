@@ -13,7 +13,7 @@ class PlannedExpenseService {
       required DateTime today
     }) {
 
-    if (title.isEmpty) {
+    if (title.trim().isEmpty)  {
       throw Exception('Title cannot be empty!');
     }
 

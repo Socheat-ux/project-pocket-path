@@ -31,7 +31,6 @@ class _HomeScreenState extends State<HomeScreen> {
   final dayBarService = DayBarService();
   final _planService = PlannedExpenseService();
 
-  int index = 0;
 
   void showBudgetDialog () {
     showDialog(

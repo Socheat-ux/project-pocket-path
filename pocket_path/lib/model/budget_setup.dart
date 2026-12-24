@@ -33,8 +33,6 @@ class BudgetSetup {
   }) : weekStart = mondayOf(weekStart);
 
 
-  bool isExpire(DateTime today) => mondayOf(today) != weekStart;
-
   double spentOn(WeeklyPeriod day) {
     double total = 0;
     for (final e in expenses) {
@@ -52,5 +50,4 @@ class BudgetSetup {
     return total;
   }
 
-  double totalOn(WeeklyPeriod day) => spentOn(day) + plannedOn(day);
 }

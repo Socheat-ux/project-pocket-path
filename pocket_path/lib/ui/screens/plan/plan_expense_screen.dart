@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:pocket_path/model/budget_setup.dart';
 import 'package:pocket_path/service/planned_expense_service.dart';
 import 'package:pocket_path/ui/widgets/app_top_bar.dart';
-import 'package:pocket_path/ui/widgets/plan_expense_dialog.dart';
 
 class PlanExpenseScreen extends StatefulWidget {
    final BudgetSetup? budgetSetup;
@@ -16,24 +15,6 @@ class PlanExpenseScreen extends StatefulWidget {
 
 class _PlanExpenseScreenState extends State<PlanExpenseScreen> {
   final _service = PlannedExpenseService();
-
-  void openDialog() {
-    showDialog(
-      context: context, 
-      builder: (_) => PlanExpenseDialog(
-        onSave: (title, amount, day) {
-          _service.addPlanned(
-            widget.budgetSetup!,
-            title: title,
-            amount: amount,
-            day: day,
-            today: DateTime.now(),
-          );
-          widget.onChanged();
-        },
-      )
-    );
-  }
 
 
   @override

@@ -40,7 +40,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: const AppTopBar(title: 'Add Expense'),
+      appBar: const AppTopBar(title: 'Add Expense', showBackButton: true),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

@@ -2,7 +2,7 @@
 import 'package:pocket_path/model/budget_setup.dart';
 import 'package:uuid/uuid.dart';
 
-const uuid = Uuid(); 
+const _uuid = Uuid(); 
 
 class Expense {
   final String id;
@@ -14,7 +14,7 @@ class Expense {
     required this.title,
     required this.amount,
     required this.date, 
-  }) : id = uuid.v4();
+  }) : id = _uuid.v4();
 
   WeeklyPeriod get day => WeeklyPeriod.fromDate(date);
 }
